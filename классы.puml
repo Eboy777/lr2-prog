@@ -1,0 +1,85 @@
+@startuml
+class Human {
+ +имя
+ +уровень
+ +хп
+ +мп
+ +сила
+ +ловкость
+ +интеллект
+}
+Human : хп()
+Human : мп()
+Human : is_alive()
+Human : take_damage()
+Human : attack()
+
+class Boss 
+Boss : update_phase()
+Boss : make_move()
+
+class Warrior
+
+class Mage
+Mage : magic_attack
+
+class Healer
+Healer : heal
+
+Human ..-> Boss
+Human ..-> Warrior
+Human ..-> Mage
+Human ..-> Healer
+
+class PhaseStrategy
+PhaseStrategy : execute()
+
+class Phase1Strategy
+
+class Phase2Strategy
+
+PhaseStrategy ..-> Phase1Strategy
+PhaseStrategy ..-> Phase2Strategy
+
+class Effect {
+ +имя
+ +длительность
+}
+
+Effect : apply()
+Effect : remove()
+Effect : tick()
+
+Effect ..-> PoisonEffect
+Effect ..-> ShieldEffect
+Effect ..-> RegenEffect
+
+class Game {
+ +пати
+ +босс
+ +ход
+}
+
+Game : show_status()
+Game : player_turn()
+Game : boss_turn()
+Game : is_game_over()
+Game : play()
+
+class Item {
+ +имя
+ +тип
+}
+
+Item : use
+
+Item ..-> HealthPotion
+Item ..-> ManaPotion
+
+class Inventory {
+ +предметы
+}
+
+Inventory : add_item
+Inventory : show_items
+@enduml

@@ -1,0 +1,48 @@
+
+@startuml "Диаграмма вариантов использования - Бой с Драконием Боссом"
+left to right direction
+
+actor "Игрок" as Player
+actor "Система" as System
+
+rectangle "Бой с Драконием Боссом" {
+    usecase "Начать игру" as UC1
+    usecase "Показать статус боя" as UC2
+    usecase "Ход игрока" as UC3
+    usecase "Ход босса" as UC4
+    usecase "Проверить условие конца игры" as UC5
+    usecase "Завершить игру" as UC6
+    
+    usecase "Атака" as UC3_1
+    usecase "Магическая атака" as UC3_2
+    usecase "Лечение" as UC3_3
+    usecase "Использовать предмет" as UC3_4
+    usecase "Пропустить ход" as UC3_5
+
+
+    usecase "Выбор персонажа для лечения" as UC3_3_1
+usecase "выбор предмета" as UC3_4_1
+
+}
+
+Player --> UC1
+Player --> UC3
+System --> UC2
+System --> UC4
+System --> UC5
+System --> UC6
+
+UC3 --> UC3_1
+UC3 --> UC3_2
+UC3 --> UC3_3
+UC3 --> UC3_4
+UC3 --> UC3_5
+
+UC3_3 --> UC3_3_1
+UC3_4 --> UC3_4_1
+
+note right of UC3_2: Доступно только для мага 
+note right of UC3_3: Доступно только для лекаря 
+
+@enduml
+

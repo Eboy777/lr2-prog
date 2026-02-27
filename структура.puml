@@ -1,0 +1,22 @@
+@startuml
+[play] ..-> [player_turn]
+[play] ..-> [boss_turn]
+[play] ..-> [show_status]
+[boss_turn] ..-> [make_move]
+[make_move] ..-> [update_phase]
+[make_move] ..-> [execute]
+[execute] ..-> [attack]
+[execute] ..-> [take_damage]
+[player_turn] ..-> [attack]
+[player_turn] ..-> [magic_attack]
+[player_turn] ..-> [heal]
+[player_turn] ..-> [show_items]
+[player_turn] ..-> [use]
+[attack] ..-> [take_damage]
+[magic_attack] ..-> [take_damage]
+
+note left of [player_turn] : выбор действия игрока
+note left of [boss_turn] : ход босса
+note right of [execute] : выбор фазы босса
+note right of [update_phase] : обновление фазы босса
+@enduml

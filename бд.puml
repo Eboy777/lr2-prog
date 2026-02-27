@@ -1,0 +1,50 @@
+
+@startuml
+entity Players {
+  * id: int
+  --
+  имя: varchar
+  уровень: int
+  хп: int
+  мп: int
+  сила: int
+  инвентарь_id: int
+}
+
+entity Boss {
+  * id: int
+  --
+  хп: int
+  сила: int
+  фаза: int
+}
+
+entity Items {
+  * id: int
+  --
+  имя: varchar
+  эффект: varchar
+  значение: int
+}
+
+entity Inventories {
+  * id: int
+  --
+  игрок_id: int
+  предмет_id: int
+  количество: int
+}
+
+entity Effects {
+  * id: int
+  --
+  имя: varchar
+  тип: varchar
+}
+
+
+
+Players ||--o{ Inventories
+Inventories }o--|| Items
+Boss ||--o{ Effects
+@enduml
